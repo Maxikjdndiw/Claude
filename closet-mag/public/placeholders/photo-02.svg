@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+  <filter id="g" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer>
+    <feBlend in2="SourceGraphic" mode="multiply"/>
+  </filter></defs>
+  <g filter="url(#g)">
+    <rect width="800" height="1000" fill="#5c5c5c"/>
+    <rect y="820" width="800" height="180" fill="#474747"/>
+    <rect x="64" y="0" width="32" height="820" fill="#565656"/>
+    <ellipse cx="360" cy="826" rx="138.6" ry="21" fill="#000" opacity="0.18"/>
+    
+  <g transform="translate(360 700) scale(2.1)" >
+    <ellipse cx="0" cy="-196" rx="26" ry="32" fill="#c9c9c9"/>
+    <path d="M-30 -214 Q0 -250 32 -212 Q36 -170 30 -150 L-28 -150 Q-38 -180 -30 -214 Z" fill="#838383"/>
+    <rect x="-10" y="-168" width="20" height="26" fill="#c9c9c9"/>
+    <path d="M-62 -146 L62 -146 L84 120 L-84 120 Z" fill="#e6e6e6"/>
+    <path d="M-62 -146 L-92 60 L-74 64 L-50 -60 Z" fill="#c4c4c4"/>
+    <path d="M62 -146 L92 60 L74 64 L50 -60 Z" fill="#c4c4c4"/>
+    <path d="M-44 120 L-34 330 L-14 330 L-6 120 Z M6 120 L14 330 L34 330 L44 120 Z" fill="#5a5a5a"/>
+    <path d="M-40 330 L-6 330 L-6 344 L-48 344 Z M8 330 L42 330 L50 344 L8 344 Z" fill="#111"/>
+    
+  </g>
+  </g>
+  <text x="28" y="972" font-family="Arial, sans-serif" font-size="14" letter-spacing="3" fill="#ffffff55">FOTO 02</text>
+</svg>

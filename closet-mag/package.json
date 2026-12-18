@@ -1,0 +1,22 @@
+{
+  "name": "closet-mag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private wardrobe PWA.",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "art": "node scripts/generate-art.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@imgly/background-removal": "^1.7.0",
+    "@netlify/blobs": "^11.1.14"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

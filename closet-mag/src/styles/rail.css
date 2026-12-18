@@ -1,0 +1,189 @@
+/* Clothing rail. Pieces hang side by side, turned sideways, and overlap like on a real rail. */
+.railblock {
+  padding-top: 12px;
+}
+
+.railblock__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 var(--gutter);
+}
+
+.railblock__title {
+  font-size: clamp(30px, 7.6vw, 96px);
+}
+
+.rail-empty {
+  padding: 18px var(--gutter) 26px;
+}
+
+.rail {
+  --w: 150px;
+  --turn: 64deg;
+  --overlap: calc(var(--w) * -0.66);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 26px 0 74px;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail__inner {
+  position: relative;
+  display: inline-flex;
+  min-width: 100%;
+  padding: 0 calc(var(--gutter) + var(--w) * 0.6) 0 var(--gutter);
+}
+
+/* the rod: flat, warm wood tone, full width of the row */
+.rail__inner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--w) * 0.035);
+  height: 7px;
+  background: #a57c52;
+  border-bottom: 2px solid #7d5a37;
+  z-index: 0;
+}
+
+.hang {
+  position: relative;
+  flex: none;
+  width: var(--w);
+  margin-right: var(--overlap);
+  scroll-snap-align: start;
+  scroll-margin-left: var(--gutter);
+  text-align: left;
+  z-index: 1;
+  transition:
+    translate 0.36s var(--ease),
+    margin 0.36s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hang:last-child {
+  margin-right: 0;
+}
+
+.hang__sway {
+  display: block;
+  transform-origin: 50% 2%;
+}
+
+.hang__turn {
+  display: block;
+  transform: perspective(900px) rotateY(var(--turn));
+  transform-origin: 50% 0;
+  transition: transform 0.38s var(--ease);
+}
+
+.hanger {
+  display: block;
+  width: 64%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hang__body {
+  display: block;
+  height: calc(var(--w) * 1.42);
+  margin-top: -3%;
+}
+
+.hang__body img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hang__cap {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  width: max(160px, var(--w));
+  translate: -50% 6px;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.36s var(--ease);
+}
+
+.hang__cap b {
+  font-weight: 800;
+}
+
+/* focused piece: turns to face the viewer, steps out of the row, neighbours make room */
+.hang.is-active {
+  z-index: 20;
+  margin-right: calc(var(--overlap) + var(--w) * 0.5);
+  margin-left: calc(var(--w) * 0.42);
+}
+
+.hang.is-active .hang__turn {
+  transform: perspective(900px) rotateY(0deg) translateY(14px) scale(1.08);
+}
+
+.hang.is-active .hang__cap {
+  opacity: 1;
+  translate: -50% 18px;
+}
+
+@media (hover: hover) {
+  .hang.is-active .hang__sway {
+    animation: sway 2.6s ease-in-out 0.3s infinite;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 1.1deg;
+  }
+  70% {
+    rotate: -0.9deg;
+  }
+}
+
+.demo-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 14px var(--gutter);
+  border-top: var(--rule);
+  color: var(--muted);
+}
+
+.demo-line:empty {
+  display: none;
+}
+
+.demo-line .linkbtn {
+  color: var(--ink);
+  font-size: 10px;
+}
+
+@media (min-width: 900px) {
+  .rail {
+    --w: 210px;
+  }
+}

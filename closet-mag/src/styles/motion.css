@@ -1,0 +1,582 @@
+/* Motion and interaction layer: page entrances, scroll effects, hover and touch feedback, tab bar. */
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- page entrance ---------- */
+.view {
+  animation: view-in 0.6s var(--ease) backwards;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* ---------- headlines: words slide up out of a mask ---------- */
+[data-split][data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0.1em 0.1em 0;
+  margin: -0.12em -0.1em -0.1em 0;
+}
+
+.w > span {
+  display: inline-block;
+  translate: 0 112%;
+  rotate: 4deg;
+  transition:
+    translate 1s var(--ease),
+    rotate 1s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+[data-split].is-in .w > span {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+/* ---------- images: wipe in from below, settle from a slight zoom ---------- */
+.card[data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+
+.card img {
+  transition:
+    clip-path 1.1s var(--ease),
+    scale 1.1s var(--ease);
+}
+
+.card[data-reveal] img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.16;
+}
+
+.card[data-reveal].is-in img {
+  clip-path: inset(0);
+  scale: 1;
+}
+
+.card--offset[data-reveal]::before {
+  opacity: 0;
+  translate: -10px -10px;
+  transition:
+    opacity 0.6s 0.45s,
+    translate 0.8s var(--ease) 0.45s;
+}
+
+.card--offset[data-reveal].is-in::before {
+  opacity: 1;
+  translate: 0 0;
+}
+
+img[data-reveal] {
+  opacity: 1;
+  translate: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s var(--ease) 0.25s;
+}
+
+img[data-reveal].is-in {
+  clip-path: inset(0);
+}
+
+/* parallax offset written by motion.js */
+[data-speed] {
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+
+/* ---------- navigation: progress line, hides while reading ---------- */
+.topnav {
+  transition: translate 0.45s var(--ease);
+}
+
+body.nav-hidden .topnav {
+  translate: 0 calc(-100% - 2px);
+}
+
+.topnav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+.topnav__side a,
+.filter {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.95em) / 0% 1px;
+  transition:
+    background-size 0.4s var(--ease),
+    scale 0.15s;
+}
+
+.topnav__side a.is-current,
+.filter.is-on {
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+
+.menu:not([hidden]) {
+  animation: fade-in 0.3s backwards;
+}
+
+.menu:not([hidden]) .menu__links a {
+  animation: fade-up 0.6s var(--ease) backwards;
+}
+
+.menu__links a:nth-child(2) {
+  animation-delay: 0.05s !important;
+}
+.menu__links a:nth-child(3) {
+  animation-delay: 0.1s !important;
+}
+.menu__links a:nth-child(4) {
+  animation-delay: 0.15s !important;
+}
+.menu__links a:nth-child(5) {
+  animation-delay: 0.2s !important;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- bottom tab bar (phone) ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--paper);
+  border-top: var(--rule);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabbar__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 56px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: scale 0.15s;
+}
+
+.tabbar__item::before {
+  content: '';
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: -1px;
+  height: 3px;
+  background: var(--ink);
+  scale: 0 1;
+  transition: scale 0.4s var(--ease);
+}
+
+.tabbar__item.is-current {
+  font-weight: 800;
+}
+
+.tabbar__item.is-current::before {
+  scale: 1 1;
+}
+
+.tabbar__item--add {
+  background: var(--ink);
+  color: var(--paper);
+  font-style: italic;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.tabbar__item--add::before {
+  background: var(--paper);
+  top: auto;
+  bottom: 9px;
+}
+
+.footer {
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+}
+
+#notice {
+  bottom: calc(70px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+  .tabbar {
+    display: none;
+  }
+  .footer {
+    padding-bottom: 0;
+  }
+  #notice {
+    bottom: 24px;
+  }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.4s var(--ease),
+    scale 0.15s;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  scale: 0 1;
+  transform-origin: 100% 50%;
+  transition: scale 0.5s var(--ease);
+}
+
+.btn.is-on::before {
+  scale: 1 1;
+  transform-origin: 0 50%;
+}
+
+.arrow {
+  transition: translate 0.35s var(--ease);
+}
+
+.iconbtn {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 0.15s;
+}
+
+.linkbtn,
+.upnext__item {
+  transition:
+    translate 0.35s var(--ease),
+    scale 0.15s;
+}
+
+.btn:active,
+.iconbtn:active,
+.filter:active,
+.linkbtn:active,
+.tabbar__item:active,
+.upnext__item:active,
+.swatch:active,
+.toggle:active {
+  scale: 0.95;
+}
+
+/* ---------- marquee leans with scroll speed ---------- */
+.marquee span {
+  display: inline-block;
+  transform: skewX(var(--skew, 0deg));
+}
+
+/* ---------- cards ---------- */
+.card {
+  transition: rotate 0.8s var(--ease);
+}
+
+.pagehead__img {
+  transition:
+    clip-path 1.1s var(--ease) 0.25s,
+    rotate 0.8s var(--ease);
+}
+
+/* ---------- rail: hangers drop in, swing when flicked ---------- */
+.hang {
+  animation: hang-in 0.8s var(--ease) backwards;
+  animation-delay: calc(min(var(--i), 8) * 60ms);
+}
+
+@keyframes hang-in {
+  from {
+    opacity: 0;
+    translate: 50px -18px;
+  }
+}
+
+.hang__sway {
+  rotate: var(--swing, 0deg);
+}
+
+.hang:active .hang__turn {
+  transform: perspective(900px) rotateY(calc(var(--turn) - 10deg)) translateY(4px);
+}
+
+.hang.is-active:active .hang__turn {
+  transform: perspective(900px) rotateY(0deg) translateY(14px) scale(1.04);
+}
+
+/* ---------- collage: pieces drop onto the block ---------- */
+.collage__block {
+  transform-origin: 50% 100%;
+  animation: block-in 0.7s var(--ease) backwards;
+}
+
+@keyframes block-in {
+  from {
+    scale: 1 0;
+  }
+}
+
+.collage__piece {
+  animation: piece-in 0.8s var(--ease) backwards;
+  animation-delay: calc(0.12s + var(--n, 0) * 80ms);
+  transition:
+    rotate 0.6s var(--ease),
+    translate 0.6s var(--ease),
+    scale 0.6s var(--ease);
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.88;
+  }
+}
+
+.collage__num {
+  animation: fade-up 0.7s var(--ease) 0.2s backwards;
+}
+
+.viewer__side > * {
+  animation: fade-up 0.6s var(--ease) backwards;
+}
+.viewer__side > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.viewer__side > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.viewer__side > :nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+.stat {
+  animation: fade-up 0.7s var(--ease) backwards;
+}
+.stat:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.stat:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+/* ---------- login ---------- */
+.login__mark span {
+  animation: fade-up 1s var(--ease) backwards;
+}
+
+.login__mark span:last-child {
+  animation-delay: 0.12s;
+}
+
+.login__cover {
+  animation: wipe-in 1.3s var(--ease) 0.1s backwards;
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.code__box {
+  animation: fade-up 0.6s var(--ease) backwards;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 0.2s var(--ease);
+}
+
+.code__box:nth-child(1) {
+  animation-delay: 0.35s;
+}
+.code__box:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.code__box:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.code__box:nth-child(4) {
+  animation-delay: 0.5s;
+}
+.code__box:nth-child(5) {
+  animation-delay: 0.55s;
+}
+.code__box:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.code__box:focus {
+  scale: 1.06;
+}
+
+.code.is-error {
+  animation: shake 0.45s;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    translate: -8px 0;
+  }
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+
+/* ---------- hover, only where a real pointer exists ---------- */
+@media (hover: hover) {
+  .topnav__side a:hover,
+  .filter:hover {
+    background-size: 100% 1px;
+  }
+
+  .btn:hover {
+    color: var(--ink);
+  }
+
+  .btn:hover::before {
+    scale: 1 1;
+    transform-origin: 0 50%;
+  }
+
+  .btn:hover .arrow,
+  .iconbtn:hover .arrow {
+    translate: 4px 0;
+  }
+
+  [data-prev]:hover .arrow {
+    translate: -4px 0;
+  }
+
+  .jump__row:hover .arrow {
+    translate: 6px -6px;
+  }
+
+  .linkbtn:hover {
+    translate: 0 -2px;
+  }
+
+  .card:hover {
+    rotate: 0deg;
+  }
+
+  .card[data-reveal].is-in:hover img {
+    scale: 1.04;
+  }
+
+  .pagehead__img:hover {
+    rotate: 0deg;
+  }
+
+  .menu__links a {
+    transition: padding-left 0.45s var(--ease);
+  }
+
+  .menu__links a:hover {
+    padding-left: 0.35em;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .hang:not(.is-active):hover .hang__turn {
+    transform: perspective(900px) rotateY(calc(var(--turn) - 16deg)) translateY(-8px);
+  }
+
+  .collage:hover .collage__piece {
+    rotate: calc(var(--r) * -1.5);
+    translate: calc(var(--dx, 0) * 1cqw) calc(var(--dy, 0) * 1cqw);
+    scale: 1.04;
+  }
+
+  .tabbar__item:hover::before {
+    scale: 0.4 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w > span,
+  .card[data-reveal] img,
+  img[data-reveal] {
+    translate: none;
+    rotate: none;
+    clip-path: none;
+    scale: none;
+  }
+  [data-speed] {
+    transform: none;
+  }
+}
+
+/* ---------- phone: filters become swipeable single rows ---------- */
+@media (max-width: 899px) {
+  .filters__group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(var(--gutter) * -1);
+    padding-right: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+  .filters__group::-webkit-scrollbar {
+    display: none;
+  }
+  .filters__group > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  .filter {
+    min-height: 44px;
+  }
+}
+
+/* shoes hang from a string on the rail; the collage shows only the shoe */
+.collage__piece--shoes {
+  clip-path: inset(52% 0 0 0);
+}
